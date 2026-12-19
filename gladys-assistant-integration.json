@@ -1,16 +1,18 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "SmartThings Find",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Samsung SmartTag and Galaxy trackers: location and battery via SmartThings Find",
+    "fr": "Intégration SmartThings Find pour Gladys Assistant.",
+    "de": "SmartThings Find-Integration für Gladys Assistant.",
+    "es": "Integración de SmartThings Find para Gladys Assistant."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-smartthings-find:1.0.0",
   "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
+  "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-smartthings-find/main/cover.png",
+  "categories": ["network"],
   "transports": ["local", "cloud"],
   "config_schema": [
     {
