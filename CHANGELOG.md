@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
 ### Added
 
 - First version of the SmartThings Find integration: Samsung SmartTag and Galaxy trackers become Gladys devices (battery and last location), read from the SmartThings Find service with a session cookie.
@@ -20,4 +22,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather provider and demo scene entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-smartthings-find/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-smartthings-find/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-smartthings-find/releases/tag/v1.1.0
