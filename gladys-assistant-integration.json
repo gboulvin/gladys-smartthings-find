@@ -4,78 +4,101 @@
   "name": "SmartThings Find",
   "description": {
     "en": "Samsung SmartTag and Galaxy trackers: location and battery via SmartThings Find",
-    "fr": "Intégration SmartThings Find pour Gladys Assistant.",
-    "de": "SmartThings Find-Integration für Gladys Assistant.",
-    "es": "Integración de SmartThings Find para Gladys Assistant."
+    "fr": "Balises Samsung SmartTag et Galaxy : position et batterie via SmartThings Find",
+    "de": "Samsung SmartTag und Galaxy Tracker: Standort und Akku über SmartThings Find",
+    "es": "Rastreadores Samsung SmartTag y Galaxy: ubicación y batería con SmartThings Find"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-smartthings-find:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-smartthings-find/main/cover.png",
   "categories": ["network"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The integration reads your trackers from the SmartThings Find website with the session of your Samsung account. Log in on smartthingsfind.samsung.com, copy the value of the JSESSIONID cookie from your browser and paste it below. It expires from time to time: paste a new one when the status turns red.",
+        "fr": "L'intégration lit vos balises sur le site SmartThings Find avec la session de votre compte Samsung. Connectez-vous sur smartthingsfind.samsung.com, copiez la valeur du cookie JSESSIONID depuis votre navigateur et collez-la ci-dessous. Elle expire de temps en temps : collez-en une nouvelle quand l'état devient rouge.",
+        "de": "Die Integration liest Ihre Tracker von der SmartThings-Find-Website mit der Sitzung Ihres Samsung-Kontos. Melden Sie sich auf smartthingsfind.samsung.com an, kopieren Sie den Wert des Cookies JSESSIONID aus Ihrem Browser und fügen Sie ihn unten ein. Er läuft gelegentlich ab: Fügen Sie einen neuen ein, wenn der Status rot wird.",
+        "es": "La integración lee sus rastreadores del sitio SmartThings Find con la sesión de su cuenta Samsung. Inicie sesión en smartthingsfind.samsung.com, copie el valor de la cookie JSESSIONID desde su navegador y péguelo abajo. Caduca de vez en cuando: pegue uno nuevo cuando el estado se ponga en rojo."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://smartthingsfind.samsung.com",
+          "label": {
+            "en": "SmartThings Find",
+            "fr": "SmartThings Find",
+            "de": "SmartThings Find",
+            "es": "SmartThings Find"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "session_id",
+      "type": "secret",
+      "label": {
+        "en": "Session cookie (JSESSIONID)",
+        "fr": "Cookie de session (JSESSIONID)",
+        "de": "Sitzungs-Cookie (JSESSIONID)",
+        "es": "Cookie de sesión (JSESSIONID)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Value of the JSESSIONID cookie of smartthingsfind.samsung.com.",
+        "fr": "Valeur du cookie JSESSIONID de smartthingsfind.samsung.com.",
+        "de": "Wert des JSESSIONID-Cookies von smartthingsfind.samsung.com.",
+        "es": "Valor de la cookie JSESSIONID de smartthingsfind.samsung.com."
+      },
+      "placeholder": {
+        "en": "e.g. 3F2A9C...",
+        "fr": "ex. 3F2A9C...",
+        "de": "z. B. 3F2A9C...",
+        "es": "p. ej. 3F2A9C..."
+      },
+      "required": true
     },
     {
-      "key": "longitude",
+      "key": "battery_alert",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für schwachen Akku (%)",
+        "es": "Umbral de batería baja (%)"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "description": {
+        "en": "The “Tracker battery low” scene trigger fires when a tracker falls to this level.",
+        "fr": "Le déclencheur « Batterie de la balise faible » part quand une balise descend à ce niveau.",
+        "de": "Der Szenen-Auslöser „Tracker-Akku schwach“ startet, wenn ein Tracker diesen Stand erreicht.",
+        "es": "El disparador «Batería del rastreador baja» se activa cuando un rastreador baja a este nivel."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 20,
+      "min": 1,
+      "max": 99
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the trackers are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des balises, en secondes (une minute minimum).",
+        "de": "Wie oft die Tracker gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los rastreadores, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +108,257 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "tracker_moved",
+      "label": {
+        "en": "Tracker moved",
+        "fr": "Balise déplacée",
+        "de": "Tracker bewegt",
+        "es": "Rastreador movido"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A tracker reported a new location at least 50 m from the previous one.",
+        "fr": "Une balise a signalé une position à 50 m ou plus de la précédente.",
+        "de": "Ein Tracker meldete einen Standort mindestens 50 m vom vorherigen entfernt.",
+        "es": "Un rastreador informó una ubicación a 50 m o más de la anterior."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Tracker",
+            "fr": "Balise",
+            "de": "Tracker",
+            "es": "Rastreador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "device_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Tracker name",
+            "fr": "Nom de la balise",
+            "de": "Tracker-Name",
+            "es": "Nombre del rastreador"
+          }
+        },
+        {
+          "key": "latitude",
+          "type": "number",
+          "label": {
+            "en": "Latitude",
+            "fr": "Latitude",
+            "de": "Breitengrad",
+            "es": "Latitud"
+          }
+        },
+        {
+          "key": "longitude",
+          "type": "number",
+          "label": {
+            "en": "Longitude",
+            "fr": "Longitude",
+            "de": "Längengrad",
+            "es": "Longitud"
+          }
+        },
+        {
+          "key": "distance",
+          "type": "number",
+          "label": {
+            "en": "Distance moved (m)",
+            "fr": "Distance parcourue (m)",
+            "de": "Strecke (m)",
+            "es": "Distancia recorrida (m)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "tracker_battery_low",
+      "label": {
+        "en": "Tracker battery low",
+        "fr": "Batterie de la balise faible",
+        "de": "Tracker-Akku schwach",
+        "es": "Batería del rastreador baja"
+      },
+      "description": {
+        "en": "A tracker battery fell to the low battery threshold.",
+        "fr": "La batterie d'une balise est descendue au seuil de batterie faible.",
+        "de": "Der Akku eines Trackers hat die Schwelle für schwachen Akku erreicht.",
+        "es": "La batería de un rastreador ha llegado al umbral de batería baja."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Tracker",
+            "fr": "Balise",
+            "de": "Tracker",
+            "es": "Rastreador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Tracker name",
+            "fr": "Nom de la balise",
+            "de": "Tracker-Name",
+            "es": "Nombre del rastreador"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Akku (%)",
+            "es": "Batería (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_trackers",
+      "label": {
+        "en": "Refresh the trackers",
+        "fr": "Actualiser les balises",
+        "de": "Tracker aktualisieren",
+        "es": "Actualizar los rastreadores"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the location and battery of all trackers now.",
+        "fr": "Lit maintenant la position et la batterie de toutes les balises.",
+        "de": "Liest jetzt Standort und Akku aller Tracker.",
+        "es": "Lee ahora la ubicación y la batería de todos los rastreadores."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Trackers found",
+            "fr": "Balises trouvées",
+            "de": "Gefundene Tracker",
+            "es": "Rastreadores encontrados"
+          }
+        }
+      ]
+    },
+    {
+      "key": "locate_tracker",
+      "label": {
+        "en": "Locate a tracker",
+        "fr": "Localiser une balise",
+        "de": "Tracker orten",
+        "es": "Localizar un rastreador"
+      },
+      "description": {
+        "en": "Read the last known location and battery of one tracker.",
+        "fr": "Lit la dernière position connue et la batterie d'une balise.",
+        "de": "Liest den letzten bekannten Standort und den Akku eines Trackers.",
+        "es": "Lee la última ubicación conocida y la batería de un rastreador."
+      },
+      "timeout_seconds": 60,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Tracker",
+            "fr": "Balise",
+            "de": "Tracker",
+            "es": "Rastreador"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "found",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Location found",
+            "fr": "Position trouvée",
+            "de": "Standort gefunden",
+            "es": "Ubicación encontrada"
+          }
+        },
+        {
+          "key": "latitude",
+          "type": "number",
+          "label": {
+            "en": "Latitude",
+            "fr": "Latitude",
+            "de": "Breitengrad",
+            "es": "Latitud"
+          }
+        },
+        {
+          "key": "longitude",
+          "type": "number",
+          "label": {
+            "en": "Longitude",
+            "fr": "Longitude",
+            "de": "Längengrad",
+            "es": "Longitud"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Akku (%)",
+            "es": "Batería (%)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "trackers_overview",
+      "label": {
+        "en": "Trackers",
+        "fr": "Balises",
+        "de": "Tracker",
+        "es": "Rastreadores"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Battery level and last location of your trackers, with a refresh button.",
+        "fr": "Niveau de batterie et dernière position de vos balises, avec un bouton d'actualisation.",
+        "de": "Akkustand und letzter Standort Ihrer Tracker, mit Aktualisieren-Schaltfläche.",
+        "es": "Nivel de batería y última ubicación de sus rastreadores, con botón de actualización."
+      },
+      "icon": "map-pin",
+      "action_timeout_seconds": 60
     }
   ]
 }

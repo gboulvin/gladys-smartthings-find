@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the SmartThings Find integration, created from the Gladys JavaScript template.
+- First version of the SmartThings Find integration: Samsung SmartTag and Galaxy trackers become Gladys devices (battery and last location), read from the SmartThings Find service with a session cookie.
+- Scene triggers `tracker_moved` and `tracker_battery_low`, scene actions `refresh_trackers` and `locate_tracker`, and the `trackers_overview` dashboard widget.
+- Documentation and manifest texts in English, French, German and Spanish.
+
+### Removed
+
+- The demo devices, weather provider and demo scene entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-smartthings-find/commits/main
