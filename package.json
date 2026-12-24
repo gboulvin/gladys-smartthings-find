@@ -1,6 +1,6 @@
 {
   "name": "gladys-smartthings-find",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Gladys Assistant integration for Samsung SmartThings Find trackers (location and battery).",
   "type": "module",
